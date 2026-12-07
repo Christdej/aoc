@@ -148,11 +148,12 @@ def download_input(year, day):
     session = requests.Session()
     cookie = os.getenv("aoctoken")
     headers = {"session": cookie}
+    print(f"Using session cookie: {cookie}")
     try:
         # Create input file
         filename = os.path.join(dirname, "input.txt")
-        if os.path.isfile(filename):
-            raise RuntimeError(f"File {filename} already exists")
+        # if os.path.isfile(filename):
+        #     raise RuntimeError(f"File {filename} already exists")
         response = session.get(url, cookies=headers)
         with open(filename, "w") as file:
             file.write(response.text)
